@@ -1,15 +1,19 @@
 # Hardware Accelerated Console Graphics
 
+![DEMO]("https://github.com/user-attachments/assets/8c9827a2-33a1-43df-9e7d-19ed04d36ab1")
+
+*Voxel terrain demo (`minecraft` branch). Every "pixel" is a character cell in a Windows console window.*
+
 ## Overview
-A C framework for rendering hardware-accelerated graphics to the Windows console. It comes out of the box with a demo that allows the user to move the camera around a 3D textured block and the renderer is fully configurable with "cmd_render.cfg".
+A C framework that renders real-time 3D graphics to the Windows console. Scenes are drawn
+with OpenGL 3.3 [to an offscreen render target, then each pixel is converted to a console
+cell, either a true-color block or an ASCII glyph]. The renderer is configured through
+`cmd_render.cfg`. The included demo lets you fly a camera around a textured cube.
 
-## Build Instructions
-The framework is written entirely in C and compiled using MSVC. Simply open the solution and build in Visual Studio 2022 v17.x.x or later. 
-
-**WINDOWS ONLY!! WINDOWS API IS USED EXTENSIVELY!!**
-
-**Note that it only builds a 64 bit executable, Win32/x86 is not supported.**
-
+## Requirements
+- Windows 10/11, 64-bit only (it is built on the Win32 console API)
+- Visual Studio 2022 (v17+) to build from source, or download the prebuilt exe from [Releases](../../releases)
+  
 ## Configuration (cmd_render.cfg)
 The config file sets up global variables used by the renderer. Options include:
 
@@ -46,17 +50,17 @@ Documentation is spread throughout the code in comments (mostly in the header fi
 /// --snip--
 /// Note: error checking is omitted for clarity
 /// Initialization:
-object_t teapot;
+object_t sample;
 configure("cmd_render.cfg"); // set the global configuration variables
 conscr_init(); // open the command line window and initialize opengl context
 // initialize teapot
-teapot = {
-  .mesh = mesh_load("res/teapot.obj"),
+sample = {
+  .mesh = mesh_load("res/sample.obj"),
   .shader = shader_compile(VERT_SOURCE, FRAG_SOURCE),
-  .texture = texture_load("res/teapot.jpg")
+  .texture = texture_load("res/sample.jpg")
 };
-object_init(&teapot);
-object_setpos(&teapot, (vec3) { 0.0f, 0.0f, -1.0f });
+object_init(&sample);
+object_setpos(&sample, (vec3) { 0.0f, 0.0f, -1.0f });
 // configure camera
 struct camera_config_t config = {
 	.x = -0.5,
@@ -75,16 +79,16 @@ render_target_bind();
 // draw
 glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
 glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-object_draw(&ube);
+object_draw(&sample);
 conscr_render();
 conscr_renderhud();
 // swap buffers
 conscr_swap();
 /// --snip--
 /// Clean Up:
-mesh_cleanup(cube.mesh);
-shader_cleanup(cube.shader);
-texture_cleanup(cube.texture);
+mesh_cleanup(sample.mesh);
+shader_cleanup(sample.shader);
+texture_cleanup(sample.texture);
 conscr_destroy();
 ```
 
