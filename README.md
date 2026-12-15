@@ -1,6 +1,6 @@
 # Hardware Accelerated Console Graphics
 
-![DEMO]("https://github.com/user-attachments/assets/8c9827a2-33a1-43df-9e7d-19ed04d36ab1")
+![DEMO](https://github.com/user-attachments/assets/8c9827a2-33a1-43df-9e7d-19ed04d36ab1)
 
 *Voxel terrain demo (`minecraft` branch). Every "pixel" is a character cell in a Windows console window.*
 
