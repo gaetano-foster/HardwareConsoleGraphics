@@ -1,13 +1,13 @@
 # Hardware Accelerated Console Graphics
 
-![DEMO](https://github.com/user-attachments/assets/8c9827a2-33a1-43df-9e7d-19ed04d36ab1)
+![Voxel terrain demo rendered](https://github.com/user-attachments/assets/8c9827a2-33a1-43df-9e7d-19ed04d36ab1)
 
 *Voxel terrain demo (`minecraft` branch). Every "pixel" is a character cell in a Windows console window.*
 
 ## Overview
 A C framework that renders real-time 3D graphics to the Windows console. Scenes are drawn
-with OpenGL 3.3 [to an offscreen render target, then each pixel is converted to a console
-cell, either a true-color block or an ASCII glyph]. The renderer is configured through
+with OpenGL 3.3 to an offscreen render target, then each pixel is converted to a console
+cell, either a true-color block or an ASCII glyph. The renderer is configured through
 `cmd_render.cfg`. The included demo lets you fly a camera around a textured cube.
 
 ## Requirements
@@ -50,11 +50,10 @@ Documentation is spread throughout the code in comments (mostly in the header fi
 /// --snip--
 /// Note: error checking is omitted for clarity
 /// Initialization:
-object_t sample;
 configure("cmd_render.cfg"); // set the global configuration variables
 conscr_init(); // open the command line window and initialize opengl context
-// initialize teapot
-sample = {
+// initialize object
+object_t sample = {
   .mesh = mesh_load("res/sample.obj"),
   .shader = shader_compile(VERT_SOURCE, FRAG_SOURCE),
   .texture = texture_load("res/sample.jpg")
